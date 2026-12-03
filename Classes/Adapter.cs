@@ -17,7 +17,7 @@ namespace trpo11.Classes
         CsvLoader csvLoader = new();
         public List<Product> GetProducts(string filename)
         {
-            return csvLoader.GetProducts();
+            return csvLoader.GetProducts(filename);
         }
     }
 
@@ -26,18 +26,38 @@ namespace trpo11.Classes
         public List<Product> GetProducts(string filename)
         {
             string jsonString = File.ReadAllText(filename);
-            List<Product> products = JsonSerializer.Deserialize<List<Product>>(filename);
+            List<Product> products = JsonSerializer.Deserialize<List<Product>>(jsonString);
 
-            return new List<Product>();
+            return products;
         }
     }
 
     public class CsvLoader
     {
-        
-        public List <Product> GetProducts()
+        public List <Product> GetProducts(string filename)
         {
-            return new List<Product>();
+            List<Product> products = new();
+
+            using(StreamReader reader = new StreamReader(filename))
+            {
+                reader.ReadLine();
+
+                while (!reader.EndOfStream)
+                {
+                    string[] fields = reader.ReadLine().Split(';');
+
+                    products.Add
+                        (new Product 
+                        { 
+                            Name = fields[0],
+                            Price = Convert.ToInt32(fields[1]),
+                            Count = Convert.ToInt32(fields[2]),
+                        });
+                }
+            }
+
+
+            return products;
         }
     }
 }

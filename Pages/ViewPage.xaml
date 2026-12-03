@@ -7,7 +7,52 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="ViewPage">
-    <Grid>
-        <Grid
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <ListView Background="LightGray" ItemsSource="{Binding Products}">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock>
+                            <Run Text="Name: "/>
+                            <Run Text="{Binding Name}"/>
+                            </TextBlock>
+                            <TextBlock>
+                            <Run Text="Price: "/>
+                            <Run Text="{Binding Price}"/>
+                            </TextBlock>
+                            <TextBlock>
+                            <Run Text="Count: "/>
+                            <Run Text="{Binding Count}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <DockPanel Grid.Row="1" LastChildFill="False">
+                <TextBlock DockPanel.Dock="Left">
+                    <Run Text="Количество: "/>
+                    <Run Text="{Binding FullCount}"/>
+                </TextBlock>
+                <TextBlock DockPanel.Dock="Right">
+                    <Run Text="Общая стоимость: "/>
+                    <Run Text="{Binding FullPrice}"/>
+                </TextBlock>
+            </DockPanel>
+            <StackPanel Grid.Row="2">
+                <Button Content="CSV" Click="CsvClick"/>
+                <Button Content="JSON" Click="JsonClick"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Page>

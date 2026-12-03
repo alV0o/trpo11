@@ -14,22 +14,22 @@ namespace trpo11.Classes
     }
     public class CatalogFacade
     {
-        public ProductsData GetFullProducts(string type)
+        public ProductsData GetFullProducts(string type, string filename)
         {
-            JsonLoader loader;
+            IProductSource loader;
             if (type == "json") loader = new JsonLoader();
             else if (type == "csv") loader = new CsvLoaderAdapter();
             else throw new Exception("Неверный тип загрузчика");
 
             ProductsData productsData = new ProductsData();
-            productsData.Products = loader.GetProducts();
+            productsData.Products = loader.GetProducts(filename);
             productsData.Count = productsData.Products.Count;
 
             foreach(var product in productsData.Products)
             {
-                productsData.AllSum += product.Price;
+                productsData.AllSum += product.Price * product.Count;
             }
-
+            
             return productsData;
         }
     }

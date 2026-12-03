@@ -8,6 +8,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using trpo11.Classes;
+using trpo11.Pages;
 
 namespace trpo11
 {
@@ -19,7 +21,7 @@ namespace trpo11
         public MainWindow()
         {
             InitializeComponent();
-            MainFrame.Navigate();
+            MainFrame.Navigate(new ViewPage());
         }
     }
 }
